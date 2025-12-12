@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Catálogo de Clases</h1>
+<div class="row">
+  {% for c in classes %}
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ c.title }}</h5>
+          <p class="card-text">{{ c.specialty }} - Precio: {{ c.price }}</p>
+          <a href="{{ url_for('classes.class_detail', class_id=c.id) }}" class="btn btn-primary">Ver</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Planes del Gimnasio</h2>
+
+<ul>
+  {% for key, p in plans.items() %}
+    <li style="margin-bottom:10px;">
+      <b>{{ key|capitalize }}</b> — {{ p.amount }} {{ p.currency }} ({{ p.days }} días)
+      <a href="/payments/subscribe/{{ key }}">Elegir</a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

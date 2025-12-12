@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Clases</h2>
+<div class="row">
+  {% for c in classes %}
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5>{{ c.title }}</h5>
+          <p>{{ c.specialty }}</p>
+          <form method="post" action="{{ url_for('classes.reserve', class_id=c.id) }}">
+            <button class="btn btn-success">Reservar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

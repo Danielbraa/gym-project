@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Comprobante de Pago</h2>
+
+<p><b>ID Pago:</b> {{ p.id }}</p>
+<p><b>Estado:</b> {{ p.status }}</p>
+<p><b>Monto:</b> {{ p.amount }} {{ p.currency }}</p>
+<p><b>Método:</b> {{ p.provider }}</p>
+<p><b>Fecha:</b> {{ p.created_at }}</p>
+
+<hr>
+<a href="/profile">Ir al Perfil</a> |
+<a href="/payments/plans">Volver a Planes</a>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ c.title }}</h2>
+<p>{{ c.specialty }}</p>
+<p>Capacidad: {{ c.capacity }} | Precio: {{ c.price }}</p>
+<form method="post" action="{{ url_for('classes.reserve', class_id=c.id) }}">
+  <button class="btn btn-primary">Reservar</button>
+</form>
+{% endblock %}

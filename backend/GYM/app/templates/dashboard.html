@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<a class="btn btn-primary" href="{{ url_for('admin.create_class') }}">Crear Clase</a>
+<a class="btn btn-secondary" href="{{ url_for('admin.list_users') }}">Usuarios</a>
+<hr/>
+<h3>Clases</h3>
+<ul>
+  {% for c in classes %}
+    <li>{{ c.title }} - {{ c.specialty }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

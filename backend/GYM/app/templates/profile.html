@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Perfil</h2>
+
+{% if user %}
+  <p><strong>{{ user.first_name }} {{ user.last_name }}</strong></p>
+
+  <h3>Mi suscripción</h3>
+
+  {% if subscription %}
+    <p><strong>Tipo:</strong> {{ subscription.type }}</p>
+
+    <p><strong>Estado:</strong>
+      {% if subscription.status == "ACTIVE" %}
+        <span style="color: green;">Activa</span>
+      {% elif subscription.status == "EXPIRED" %}
+        <span style="color: red;">Vencida</span>
+      {% else %}
+        <span style="color: orange;">Pendiente</span>
+      {% endif %}
+    </p>
+
+    {% if subscription.end_date %}
+      <p><strong>Vigencia hasta:</strong> {{ subscription.end_date }}</p>
+    {% endif %}
+
+    {% if subscription.status != "ACTIVE" %}
+      <!-- RUTA REAL -->
+      <a href="/payments/pay/manual/{{ subscription.id }}" class="btn btn-warning">
+        Activar / Renovar suscripción
+      </a>
+    {% endif %}
+
+  {% else %}
+    <p>No tienes una suscripción activa.</p>
+    <a href="/payments/subscribe/mensual" class="btn btn-primary">
+      Suscribirme (Plan mensual)
+    </a>
+  {% endif %}
+
+  <hr>
+  <p>DNI: {{ user.dni }}</p>
+  <p>Email: {{ user.email }}</p>
+
+{% else %}
+  <p>No has iniciado sesión.</p>
+{% endif %}
+{% endblock %}

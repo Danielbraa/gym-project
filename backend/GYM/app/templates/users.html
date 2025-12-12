@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Usuarios</h2>
+<table class="table">
+<thead><tr><th>ID</th><th>DNI</th><th>Nombre</th><th>Email</th><th></th></tr></thead>
+<tbody>
+{% for u in users %}
+<tr><td>{{ u.id }}</td><td>{{ u.dni }}</td><td>{{ u.first_name }} {{ u.last_name }}</td><td>{{ u.email }}</td>
+<td><a href="{{ url_for('admin.edit_user', user_id=u.id) }}" class="btn btn-sm btn-primary">Editar</a></td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
